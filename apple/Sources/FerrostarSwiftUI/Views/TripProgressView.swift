@@ -98,8 +98,7 @@ public struct TripProgressView: View {
                         .foregroundColor(theme.measurementColor)
                 }
                 .padding()
-                .background(Color(.secondarySystemBackground))
-                .clipShape(Capsule())
+                .exitButtonSurface()
             } else {
                 Rectangle()
                     .frame(width: 20, height: 10)
@@ -109,9 +108,19 @@ public struct TripProgressView: View {
         .padding(.leading, 32)
         .padding(.trailing, 12)
         .padding(.vertical, 8)
-        .background(theme.backgroundColor)
-        .clipShape(.rect(cornerRadius: 48))
-        .shadow(radius: 12)
+        .navigationSurface(theme.backgroundColor, in: .rect(cornerRadius: 48), shadowRadius: 12)
+    }
+}
+
+private extension View {
+    @ViewBuilder
+    func exitButtonSurface() -> some View {
+        if #available(iOS 26.0, *) {
+            glassEffect(.regular.interactive(), in: Capsule())
+        } else {
+            background(Color(.secondarySystemBackground))
+                .clipShape(Capsule())
+        }
     }
 }
 

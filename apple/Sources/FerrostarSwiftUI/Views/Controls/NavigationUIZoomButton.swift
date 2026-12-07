@@ -36,9 +36,7 @@ public struct NavigationUIZoomButton: View {
                                      comment: "Accessibility label for the button that decreases map zoom."))
         }
         .foregroundColor(.primary)
-        .background(Color(.systemBackground))
-        .clipShape(Capsule())
-        .shadow(radius: 8)
+        .navigationSurface(Color(.systemBackground), in: Capsule(), shadowRadius: 8, isInteractive: true)
     }
 }
 

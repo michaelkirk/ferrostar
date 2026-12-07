@@ -7,11 +7,9 @@ public struct NavigationUIButtonStyle: ButtonStyle {
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .padding()
-            .background(Color(.systemBackground))
             .foregroundStyle(.primary)
-            .clipShape(Capsule())
+            .navigationSurface(Color(.systemBackground), in: Capsule(), shadowRadius: 8, isInteractive: true)
             .frame(minWidth: 52, minHeight: 52)
-            .shadow(radius: 8)
     }
 }
 

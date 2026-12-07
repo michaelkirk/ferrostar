@@ -75,9 +75,9 @@ struct TopDrawerView<PersistentContent: View, ExpandedContent: View>: View {
 
     var body: some View {
         content
-            .background(backgroundColor)
-            .cornerRadius(12)
-            .shadow(radius: 12)
+            // So the handle's blur keeps the rounded bottom corners.
+            .clipShape(.rect(cornerRadius: 12))
+            .navigationSurface(backgroundColor, in: .rect(cornerRadius: 12), shadowRadius: 12)
             // Interactive dismiss
             .padding(.bottom, isExpanded ? max(0, -dragOffset) : 0)
     }
