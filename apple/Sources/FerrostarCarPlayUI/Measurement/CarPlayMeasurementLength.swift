@@ -1,10 +1,12 @@
 import Foundation
 import MapKit
 
-struct CarPlayMeasurementLength {
-    let measurement: Measurement<UnitLength>
+/// A distance in the units CarPlay should show it in:
+/// the short unit (feet or meters) up close, and the long one (miles or kilometers) beyond.
+public struct CarPlayMeasurementLength {
+    public let measurement: Measurement<UnitLength>
 
-    init(
+    public init(
         units: MKDistanceFormatter.Units,
         distance: CLLocationDistance,
         locale: Locale = .current
@@ -19,7 +21,7 @@ struct CarPlayMeasurementLength {
         measurement = meters.converted(to: desiredUnits)
     }
 
-    func rounded() -> Measurement<UnitLength> {
+    public func rounded() -> Measurement<UnitLength> {
         let value = measurement.value
         let unit = measurement.unit
 

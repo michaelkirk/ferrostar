@@ -25,7 +25,7 @@ extension CPManeuver {
     }
 }
 
-extension VisualInstruction {
+public extension VisualInstruction {
     func maneuver(stepDuration: TimeInterval, stepDistance: Measurement<UnitLength>) -> CPManeuver {
         // CarPlay take the "initial" estimates and internally tracks the reduction.
         let initialTravelEstimates =
